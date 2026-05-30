@@ -1,0 +1,28 @@
+# Build output (matches bin/ and obj/ in every project)
+bin/
+obj/
+out/
+
+# Test results
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+coverage*.json
+
+# IDE / editor
+.vs/
+.idea/
+*.user
+*.suo
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Local settings / secrets
+appsettings.Development.json
+*.env
+
+# Logs
+*.log
