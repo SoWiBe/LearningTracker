@@ -3,12 +3,16 @@ import './App.css'
 import { GET_TOPICS } from './graphql/queries/query'
 import { ADD_TOPIC, LOG_TIME } from './graphql/mutations/mutation';
 import { useState } from 'react';
+import type { TimeEntry, TopicWithEntries } from './types/types';
+import type { AddTopicResponse, AddTopicVariables, GetTopicsResponse, LogTimeResponse, LogTimeVariables } from './types/graphql';
 
 export default function App() {
-  const { data, refetch } = useQuery<any>(GET_TOPICS);
-  const [addTopic] = useMutation<any, any>(ADD_TOPIC);
-  const [logTime] = useMutation<any, any>(LOG_TIME);
+  const { data, refetch } = useQuery<GetTopicsResponse>(GET_TOPICS);
+  const [addTopic] = useMutation<AddTopicResponse, AddTopicVariables>(ADD_TOPIC);
+  const [logTime] = useMutation<LogTimeResponse, LogTimeVariables>(LOG_TIME);
   const [name, setName] = useState("");
+
+  const topics = data?.topics  ?? [];
 
   return (
     <div style={{ maxWidth: 500, margin: "40px auto", fontFamily: "sans-serif" }}>
@@ -32,9 +36,9 @@ export default function App() {
       </div>
 
       <ul>
-        {data?.topics?.map((t: any) => {
+        {topics.map((t: TopicWithEntries) => {
           const total = t.timeEntries.reduce(
-            (sum: number, e: any) => sum + e.minutes,
+            (sum: number, e: TimeEntry) => sum + e.minutes,
             0
           );
           return (
