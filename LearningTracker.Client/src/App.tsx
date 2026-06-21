@@ -18,22 +18,7 @@ export default function App() {
     <div style={{ maxWidth: 500, margin: "40px auto", fontFamily: "sans-serif" }}>
       <h1>Learning Tracker</h1>
 
-      <div>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="New topic"
-        />
-        <button
-          onClick={async () => {
-            await addTopic({ variables: { name } });
-            setName("");
-            refetch();
-          }}
-        >
-          Add
-        </button>
-      </div>
+      
 
       <ul>
         {topics.map((t: TopicWithEntries) => {
